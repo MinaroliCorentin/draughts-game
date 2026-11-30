@@ -10,12 +10,12 @@ import static org.junit.jupiter.api.Assertions.*;
 class BoardTest {
 
     @Test
-    void getEmptySquareTest(){
-
+    void getEmptySquareTest() {
         GameMode gameMode = new InternationalMode();
         Board board = gameMode.createBoard();
-        assertEquals(0b00000_00000_0_00000_00000_0_11111_11111_0_00000_00000_0_00000_00000L, board.getEmptySquares());
-
+        assertEquals(
+                0b000000_000000_000000_000000_011111_011111_000000_000000_000000_000000L,
+                board.getEmptySquares()
+        );
     }
-
 }

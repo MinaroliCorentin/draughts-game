@@ -4,29 +4,35 @@ import BoardFactory.Board;
 
 public class InternationalBoard implements Board {
 
-    private static final long INITIAL_WHITE_PAWNS = 0b11111_11111_0_11111_11111_0_00000_00000_0_00000_00000_0_00000_00000L;
-    private static final long INITIAL_BLACK_PAWNS = 0b00000_00000_0_00000_00000_0_00000_00000_0_11111_11111_0_11111_11111L;
+    private static final long INITIAL_WHITE_PAWNS = 0b011111_011111_011111_011111_000000_000000_000000_000000_000000_000000L;
+    private static final long INITIAL_BLACK_PAWNS = 0b000000_000000_000000_000000_000000_000000_011111_011111_011111_011111L;
+    private static final long EVEN_ROWS = 0b000000_011111_000000_011111_000000_011111_000000_011111_000000_011111L;
+    private static final long ODD_ROWS  = 0b011111_000000_011111_000000_011111_000000_011111_000000_011111_000000L;
 
     private long whitePawns;
     private long blackPawns;
+    private long even ;
+    private long odd ;
     private long Valid_Squares ;
     private long kings;
 
     public InternationalBoard() {
         this.whitePawns = INITIAL_WHITE_PAWNS;
         this.blackPawns = INITIAL_BLACK_PAWNS;
-        this.Valid_Squares = 0b11111_11111_0_11111_11111_0_11111_11111_0_11111_11111_0_11111_11111L ;
+        this.even = EVEN_ROWS ;
+        this.odd = ODD_ROWS ;
+        this.Valid_Squares = 0b011111_011111_011111_011111_011111_011111_011111_011111_011111_011111L ;
         this.kings = 0L;
     }
 
     @Override
     public void display() {
-
         int row = 0;
-        for (int i = 0; i <= 53; i++) {
+        for (int i = 0; i <= 59; i++) {
 
-            //Skip Fake bit
-            if (i % 11 == 10) {
+            if (i % 6 == 5) {
+                System.out.println();
+                row++;
                 continue;
             }
 
@@ -49,13 +55,6 @@ public class InternationalBoard implements Board {
             if (row % 2 != 0) {
                 System.out.print("   ");
             }
-
-            // EOF
-            int playableIndex = i - (i / 11);
-            if ((playableIndex + 1) % 5 == 0) {
-                System.out.println();
-                row++;
-            }
         }
     }
 
@@ -70,7 +69,6 @@ public class InternationalBoard implements Board {
     public long getWhitePawns() {
         return whitePawns;
     }
-
 
     public long getValid_Squares() {
         return Valid_Squares;
@@ -91,4 +89,11 @@ public class InternationalBoard implements Board {
         this.whitePawns = white;
     }
 
+    public long getEven() {
+        return even;
+    }
+
+    public long getOdd() {
+        return odd;
+    }
 }
