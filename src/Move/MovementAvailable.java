@@ -10,6 +10,14 @@ public class MovementAvailable {
         this.board = board;
     }
 
+    public boolean canWhiteMove(){
+        return this.canWhiteMoveTopLeft() || this.canWhiteMoveTopRight() || this.canWhiteMoveBotRight() || this.canWhiteMoveBotLeft();
+    }
+
+    public boolean canBlackMove(){
+        return this.canBlackMoveTopLeft() || this.canBlackMoveTopRight() || this.canBlackMoveBotRight() || this.canBlackMoveBotLeft();
+    }
+
     public boolean canWhiteMoveTopLeft() {
         long white = board.getWhitePawns();
         long targets = ((white & board.getEven()) >>> 6) | ((white & board.getOdd()) >>> 7);

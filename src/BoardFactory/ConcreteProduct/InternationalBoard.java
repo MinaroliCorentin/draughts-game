@@ -45,9 +45,9 @@ public class InternationalBoard implements Board {
             long isKing  = (this.kings >>> i) & 1L;
 
             if (isBlack == 1L) {
-                System.out.print((isKing == 1L ? '\u26C3' : '\u26C2') + " ");
+                System.out.print((isKing == 1L ? '⛁' : '⛀') + " ");
             } else if (isWhite == 1L) {
-                System.out.print((isKing == 1L ? '\u26C1' : '\u26C0') + " ");
+                System.out.print((isKing == 1L ? '⛃' : '⛂') + " ");
             } else {
                 System.out.print('\u25A1' + " ");
             }
