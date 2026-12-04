@@ -1,9 +1,9 @@
 package Move;
 
 import BoardFactory.Board;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
+
+import java.util.*;
+import java.util.concurrent.ThreadLocalRandom;
 
 public class Moves {
 
@@ -25,6 +25,15 @@ public class Moves {
 
     public List<Long> getBlackMoves() {
         return blackMoves;
+    }
+
+    public long pickRandomBit(long bitboard) {
+        int count = Long.bitCount(bitboard);
+        int rand = ThreadLocalRandom.current().nextInt(count);
+        for (int i = 0; i < rand; i++) {
+            bitboard &= (bitboard - 1);
+        }
+        return bitboard & -bitboard;
     }
 
     public void whiteAttack() {
@@ -55,6 +64,33 @@ public class Moves {
         }
     }
 
+    public void whiteMove() {
+        whiteAttack();
+        if (!whiteMoves.isEmpty()) {
+            return;
+        }
+
+        ArrayList<Integer> arr = new ArrayList<>(Arrays.asList(0, 1));
+        Collections.shuffle(arr);
+
+        while (!arr.isEmpty()) {
+            switch (arr.removeFirst()) {
+                case 0 -> {
+                    if (movementAvailable.canWhiteMoveTopLeft()) {
+                        this.whiteSimpleMovesTopLeft();
+                        return;
+                    }
+                }
+                case 1 -> {
+                    if (movementAvailable.canWhiteMoveTopRight()) {
+                        this.whiteSimpleMovesTopRight();
+                        return;
+                    }
+                }
+            }
+        }
+    }
+
     public void blackAttack() {
         long attackersTL = movementAvailable.blackAttackersTopLeft();
         long attackersTR = movementAvailable.blackAttackersTopRight();
@@ -82,4 +118,133 @@ public class Moves {
             moves ^= pieceMask;
         }
     }
+
+    public void whiteSimpleMovesTopLeft() {
+        long white = board.getWhitePawns();
+        long even  = board.getEven();
+        long odd   = board.getOdd();
+
+        long targets = (((white & even) >>> 6) | ((white & odd) >>> 7)) & board.getEmptySquares();
+        if (targets == 0L) {
+            return;
+        }
+
+        long targetMask = pickRandomBit(targets);
+        long originMask = ((targetMask & even) << 7) | ((targetMask & odd) << 6);
+
+        board.setWhitePawns(white ^ (originMask | targetMask));
+    }
+
+    public void whiteSimpleMovesBotRight() {
+        long white = board.getWhitePawns();
+        long even  = board.getEven();
+        long odd   = board.getOdd();
+
+        long targets = (((white & even) << 7) | ((white & odd) << 6)) & board.getEmptySquares();
+        if (targets == 0L) {
+            return;
+        }
+
+        long targetMask = pickRandomBit(targets);
+        long originMask = ((targetMask & even) >>> 6) | ((targetMask & odd) >>> 7);
+
+        board.setWhitePawns(white ^ (originMask | targetMask));
+    }
+
+    public void whiteSimpleMovesTopRight() {
+        long white = board.getWhitePawns();
+        long even  = board.getEven();
+        long odd   = board.getOdd();
+
+        long targets = (((white & even) >>> 5) | ((white & odd) >>> 6)) & board.getEmptySquares();
+        if (targets == 0L) {
+            return;
+        }
+
+        long targetMask = pickRandomBit(targets);
+        long originMask = ((targetMask & even) << 6) | ((targetMask & odd) << 5);
+
+        board.setWhitePawns(white ^ (originMask | targetMask));
+    }
+
+    public void whiteSimpleMovesBotLeft() {
+        long white = board.getWhitePawns();
+        long even  = board.getEven();
+        long odd   = board.getOdd();
+
+        long targets = (((white & even) << 6) | ((white & odd) << 5)) & board.getEmptySquares();
+        if (targets == 0L) {
+            return;
+        }
+
+        long targetMask = pickRandomBit(targets);
+        long originMask = ((targetMask & even) >>> 5) | ((targetMask & odd) >>> 6);
+
+        board.setWhitePawns(white ^ (originMask | targetMask));
+    }
+
+    public void blackSimpleMovesBotRight() {
+        long black = board.getBlackPawns();
+        long even  = board.getEven();
+        long odd   = board.getOdd();
+
+        long targets = (((black & even) << 7) | ((black & odd) << 6)) & board.getEmptySquares();
+        if (targets == 0L) {
+            return;
+        }
+
+        long targetMask = pickRandomBit(targets);
+        long originMask = ((targetMask & even) >>> 6) | ((targetMask & odd) >>> 7);
+
+        board.setBlackPawns(black ^ (originMask | targetMask));
+    }
+
+    public void blackSimpleMovesTopRight() {
+        long black = board.getBlackPawns();
+        long even  = board.getEven();
+        long odd   = board.getOdd();
+
+        long targets = (((black & even) >>> 5) | ((black & odd) >>> 6)) & board.getEmptySquares();
+        if (targets == 0L) {
+            return;
+        }
+
+        long targetMask = pickRandomBit(targets);
+        long originMask = ((targetMask & even) << 6) | ((targetMask & odd) << 5);
+
+        board.setBlackPawns(black ^ (originMask | targetMask));
+    }
+
+    public void blackSimpleMovesBotLeft() {
+        long black = board.getBlackPawns();
+        long even  = board.getEven();
+        long odd   = board.getOdd();
+
+        long targets = (((black & even) << 6) | ((black & odd) << 5)) & board.getEmptySquares();
+        if (targets == 0L) {
+            return;
+        }
+
+        long targetMask = pickRandomBit(targets);
+        long originMask = ((targetMask & even) >>> 5) | ((targetMask & odd) >>> 6);
+
+        board.setBlackPawns(black ^ (originMask | targetMask));
+    }
+
+    public void blackSimpleMovesTopLeft() {
+        long black = board.getBlackPawns();
+        long even  = board.getEven();
+        long odd   = board.getOdd();
+
+        long targets = (((black & even) >>> 6) | ((black & odd) >>> 7)) & board.getEmptySquares();
+        if (targets == 0L) {
+            return;
+        }
+
+        long targetMask = pickRandomBit(targets);
+        long originMask = ((targetMask & even) << 7) | ((targetMask & odd) << 6);
+
+        board.setBlackPawns(black ^ (originMask | targetMask));
+    }
+
 }

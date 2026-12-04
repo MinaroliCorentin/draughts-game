@@ -20,4 +20,8 @@ public interface Board {
 
     long getOdd() ;
 
+    int getNumberOfWhite();
+
+    int getNumberOfBlack();
+
 }

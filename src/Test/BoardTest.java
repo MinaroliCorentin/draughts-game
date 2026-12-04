@@ -18,4 +18,20 @@ class BoardTest {
                 board.getEmptySquares()
         );
     }
+
+    @Test
+    void getNumberOfWhiteTest(){
+        GameMode gameMode = new InternationalMode();
+        Board board = gameMode.createBoard();
+        assertEquals(20, board.getNumberOfWhite());
+    }
+
+    @Test
+    void getNumberOfBlackTest(){
+        GameMode gameMode = new InternationalMode();
+        Board board = gameMode.createBoard();
+        assertEquals(20, board.getNumberOfBlack());
+    }
+
+
 }

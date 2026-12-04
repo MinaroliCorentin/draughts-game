@@ -96,4 +96,13 @@ public class InternationalBoard implements Board {
     public long getOdd() {
         return odd;
     }
+
+    public int getNumberOfWhite(){
+        return Long.bitCount(getWhitePawns() & getValid_Squares());
+    }
+
+    public int getNumberOfBlack(){
+        return Long.bitCount(getBlackPawns() & getValid_Squares());
+    }
+
 }
