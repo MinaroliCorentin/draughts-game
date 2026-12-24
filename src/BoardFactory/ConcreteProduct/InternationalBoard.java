@@ -56,6 +56,7 @@ public class InternationalBoard implements Board {
                 System.out.print("   ");
             }
         }
+        System.out.println();
     }
 
     public long getKings() {
@@ -98,11 +99,11 @@ public class InternationalBoard implements Board {
     }
 
     public int getNumberOfWhite(){
-        return Long.bitCount(getWhitePawns() & getValid_Squares());
+        return Long.bitCount(getWhitePawns());
     }
 
     public int getNumberOfBlack(){
-        return Long.bitCount(getBlackPawns() & getValid_Squares());
+        return Long.bitCount(getBlackPawns());
     }
 
 }
